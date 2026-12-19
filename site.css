@@ -1,0 +1,140 @@
+/* Runda 8 – baza comună a celor 5 reașezări: culorile R1/T3, dar scris mare, butoane mari cu text, nimic care se mișcă singur */
+:root{--navy:#1f2f45;--navy2:#18263a;--navy3:#2a3d57;--aur:#e0b45e;--text:#f3f6fa;--sters:#c3cfdd;--linie:#34485f;--font:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy2);color:var(--text);font:19px/1.55 var(--font)}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.pagina{max-width:1180px;margin:0 auto;padding:22px 28px 70px}
+h1{font-size:36px;line-height:1.2;margin:10px 0 12px}
+h2{font-size:27px;margin:44px 0 16px}
+.intro{font-size:21px;color:var(--sters);max-width:760px;margin:0 0 18px}
+.ajutor{font-size:17px;color:var(--sters);background:rgba(255,255,255,.05);border-left:4px solid var(--aur);padding:10px 16px;border-radius:6px;max-width:820px}
+.anunt{font-size:20px;background:var(--navy3);border-radius:12px;padding:22px;margin:18px 0}
+/* sus */
+.sus{background:var(--navy);border-bottom:1px solid var(--linie)}
+.sus .in{max-width:1180px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.sigla{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;white-space:nowrap}
+.sigla img{width:42px;height:42px;border-radius:50%}
+.sus .linkuri{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.sus .linkuri a{border:2px solid var(--linie);border-radius:10px;padding:8px 14px;font-weight:700;font-size:17px}
+.sus .linkuri a.activ{border-color:var(--aur);color:var(--aur)}
+/* butoane: mari, cu text */
+.buton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 22px;border-radius:12px;font:700 19px var(--font);background:var(--navy3);color:#fff;border:2px solid #4b6383;cursor:pointer;margin:5px 10px 5px 0;text-align:center}
+.buton:hover{border-color:var(--aur)}
+.buton.aur{background:var(--aur);color:#16202e;border-color:var(--aur)}
+.buton.mare{min-height:64px;font-size:21px;padding:14px 26px}
+.actiuni{margin:14px 0}
+/* firul */
+.fir{font-size:17px;color:var(--sters);margin:4px 0 8px}
+.fir a{color:var(--aur);text-decoration:underline;text-underline-offset:3px}
+.fir b{color:var(--text)}
+/* cartonașe pe grilă (fără derulare în lateral) */
+.grila{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;background:var(--navy);border:2px solid var(--linie);border-radius:14px;overflow:hidden}
+.card:hover{border-color:var(--aur)}
+.card .poza{position:relative;aspect-ratio:16/9;background:var(--navy3)}
+.card .poza img{width:100%;height:100%;object-fit:cover}
+.card .txt{padding:12px 14px 14px}
+.card .txt b{display:block;font-size:19px;line-height:1.3}
+.card .txt small{display:block;color:var(--sters);font-size:16px;margin-top:4px}
+.card.gol{border-style:dashed;opacity:.65;justify-content:center;min-height:120px}
+.eti{position:absolute;top:10px;left:10px;font-size:14px;font-weight:800;padding:4px 10px;border-radius:6px}
+.eti.nou{background:#c0392b;color:#fff}.eti.gata{background:#2f8a46;color:#fff}.eti.vz{left:auto;right:10px;background:var(--aur);color:#16202e}
+/* listă de rânduri mari */
+.randuri-lista{display:flex;flex-direction:column;gap:12px}
+.rl{display:grid;grid-template-columns:56px 190px 1fr 30px;gap:18px;align-items:center;background:var(--navy);border:2px solid var(--linie);border-radius:14px;padding:12px 16px}
+.rl:hover{border-color:var(--aur)}
+.rl .nr{font-size:30px;font-weight:800;color:var(--aur);text-align:center}
+.rl img{width:190px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.rl b{display:block;font-size:20px;line-height:1.3}
+.rl small{color:var(--sters);font-size:16px}
+.rl .sag{font-size:34px;color:var(--sters)}
+.rl.gol{display:block;border-style:dashed;color:var(--sters);opacity:.75}
+/* pătrate cu numere */
+.numere{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.numere .nr{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:118px;background:var(--navy);border:2px solid var(--linie);border-radius:12px;padding:10px;text-align:center}
+.numere .nr b{font-size:36px;color:var(--aur);line-height:1.1}
+.numere .nr small{font-size:14.5px;color:var(--sters);line-height:1.3;margin-top:6px}
+.numere a.nr:hover{border-color:var(--aur)}
+.numere .nr.vz{border-color:#2f8a46} .numere .nr.vz b::after{content:" ✓";color:#5cc97a;font-size:24px}
+.numere .nr.gol{opacity:.3;font-size:30px;font-weight:800;justify-content:center;min-height:118px}
+/* listă de cărți (cuprins) */
+.carti-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 22px}
+.cl{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px;border-radius:10px;background:var(--navy);border:2px solid var(--linie);font-size:19px}
+.cl span{color:var(--aur);font-weight:700;white-space:nowrap;font-size:17px}
+.cl.fara{background:transparent;border-color:transparent;color:#8fa1b6}
+.cl.fara span{color:#7d8ea3;font-weight:500}
+.cl:hover{border-color:var(--aur)}
+/* grupele psalmilor */
+.grupe{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.grupe button{min-height:48px;padding:8px 16px;border-radius:10px;border:2px solid var(--linie);background:var(--navy);color:var(--text);font:700 17px var(--font);cursor:pointer}
+.grupe button.activ{background:var(--aur);color:#16202e;border-color:var(--aur)}
+/* filmul */
+.ecran-mare{background:#000;margin:6px -28px 0;padding:0}
+.ecran{position:relative;width:min(100%, calc((100vh - 260px) * 16 / 9));min-width:300px;margin:0 auto;aspect-ratio:16/9;background:#000}
+.ecran iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.eticheta{color:var(--aur);font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:16px;margin-top:18px}
+/* căutarea vizibilă */
+.cauta-box{background:var(--navy);border:2px solid var(--linie);border-radius:14px;padding:16px 18px;margin:18px 0}
+.cauta-box label{display:block;font-weight:800;font-size:20px;margin-bottom:8px}
+.cauta-rand{display:flex;gap:10px;flex-wrap:wrap}
+.cauta-rand input{flex:1;min-width:220px;min-height:56px;font:20px var(--font);padding:10px 16px;border-radius:12px;border:2px solid #4b6383;background:#0f1a29;color:#fff}
+.cauta-rand .buton{margin:0}
+.cauta-rez{margin-top:8px}
+.cauta-rez .r{display:flex;gap:14px;align-items:center;padding:10px;border-radius:10px}
+.cauta-rez .r:hover{background:var(--navy3)}
+.cauta-rez .r img,.cauta-rez .r .ic{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;flex:none}
+.cauta-rez .r .ic{background:var(--navy3);display:flex;align-items:center;justify-content:center;color:#6d819a;font-size:26px}
+.cauta-rez .r b{display:block;font-size:19px}
+.cauta-rez .r small{color:var(--sters);font-size:16px}
+.cauta-rez .gol{color:var(--sters);padding:10px}
+.despre p{font-size:20px;max-width:780px} .despre a{color:var(--aur);text-decoration:underline}
+footer{max-width:1180px;margin:0 auto;padding:22px 28px 90px;color:#9fb0c4;font-size:16px;border-top:1px solid var(--linie)}
+/* telefon */
+@media(max-width:760px){
+  body{font-size:18px}
+  .pagina{padding:16px 16px 60px}
+  h1{font-size:29px} h2{font-size:24px;margin-top:34px}
+  .intro{font-size:19px}
+  .sus .in{padding:10px 16px;gap:10px}
+  .sigla{font-size:19px} .sigla img{width:36px;height:36px}
+  .sus .linkuri{margin-left:0;width:100%}
+  .sus .linkuri a{flex:1;text-align:center;padding:8px 8px}
+  .buton,.buton.mare{width:100%;margin:6px 0}
+  .grila{grid-template-columns:1fr}
+  .rl{grid-template-columns:40px 118px 1fr;gap:10px;padding:10px}
+  .rl img{width:118px} .rl .nr{font-size:22px} .rl b{font-size:17px} .rl .sag{display:none}
+  .numere{grid-template-columns:repeat(3,1fr)}
+  .numere .nr small{display:none} .numere .nr,.numere .nr.gol{min-height:76px;justify-content:center}
+  .carti-lista{grid-template-columns:1fr}
+  .ecran-mare{margin:6px -16px 0}
+  .ecran{width:100%;min-width:0}
+  .cauta-rez .r img,.cauta-rez .r .ic{width:96px}
+  footer{padding:18px 16px 110px}
+}
+
+/* capitolul următor pornește singur */
+.urmeaza{position:absolute;inset:0;z-index:3;background:rgba(14,22,34,.93);display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
+.u-cutie{max-width:680px}
+.u-mic{margin:0 0 6px;font-size:20px;color:var(--aur);font-weight:700}
+.u-mare{margin:0 0 10px;font-size:28px;font-weight:800;line-height:1.3}
+.u-num{margin:0 0 20px;font-size:21px;color:#dbe4ef}.u-num b{color:var(--aur);font-size:26px}
+.u-butoane{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.u-butoane button{cursor:pointer;font:inherit}
+@media(max-width:760px){.urmeaza{position:static;margin:0 -16px;padding:18px 16px;border-bottom:3px solid var(--aur)}.u-mic{font-size:16px}.u-mare{font-size:19px;margin-bottom:6px}.u-num{font-size:16px;margin-bottom:10px}.u-num b{font-size:19px}.u-butoane{gap:8px}.u-butoane .buton.mare{min-height:46px;padding:8px 14px;font-size:16px}}
+
+/* prima pagină */
+/* V1 – Aceeași, mai liniștită: aceeași ordine ca R1, dar fără nimic care se mișcă, fără derulare în lateral și fără fereastră peste pagină */
+.bun-venit{position:relative;border-radius:18px;overflow:hidden;min-height:400px;display:flex;align-items:flex-end;margin-top:6px}
+.bun-venit>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bun-venit::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,38,58,.96) 0%,rgba(24,38,58,.8) 45%,rgba(24,38,58,.1) 85%)}
+.bun-venit .txt{position:relative;z-index:1;padding:36px 40px;max-width:640px}
+.bun-venit h1{font-size:42px;margin:0 0 10px}
+.bun-venit p{font-size:20px;color:#dbe4ef;margin:0 0 18px}
+h2+.sub{margin:-8px 0 16px;font-size:19px;color:var(--sters)}
+h3{font-size:22px;margin:26px 0 10px;color:var(--aur)}
+.bun-venit>img{object-position:60% 70%}
+@media(max-width:760px){.bun-venit{display:block;min-height:0;background:var(--navy)}.bun-venit>img{position:static;height:auto;aspect-ratio:16/10;object-position:65% 80%}.bun-venit::after{display:none}.bun-venit .txt{padding:16px 18px 20px}.bun-venit h1{font-size:30px}}
+footer a{color:var(--aur)}
+footer .canale{margin-top:8px}
