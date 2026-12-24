@@ -68,7 +68,8 @@ const T = {
    numeSite:"The Light of Scripture",
    subsol:"The Light of Scripture · text: King James Version (Psalms: Brenton) · the paintings are made with the help of artificial intelligence"}};
 
-let L = "ro";
+// luminascripturii.ro/?en deschide site-ul direct în engleză (legătura de pe canalul The Light of Scripture)
+let L = /^\?en\b/i.test(location.search) ? "en" : "ro";
 const K = () => T[L];
 const li = () => L==="ro"?0:1;
 const TOATE = [...VT.map(b=>[...b,"vt"]),...BUNE.map(b=>[...b,"bune"]),...NT.map(b=>[...b,"nt"])];
