@@ -158,6 +158,9 @@ const primul = k => capList(k)[0];
 // Paginile: căutarea, pagina cărții, pagina capitolului (cu trecerea singură la capitolul următor).
 const ro = () => L==="ro";
 const tr = (a,b) => ro()?a:b;
+// „16 capitole”, „28 de capitole”, „50 de psalmi” (în română, „de” se pune de la 20 în sus)
+const nrCap = (k,n) => { const ps=k==="psalmii", de=n%100>=20||(n>0&&n%100===0)?"de ":""; return tr(`${n} ${de}${ps?(n===1?"psalm":"psalmi"):(n===1?"capitol":"capitole")}`,`${n} ${ps?"psalm":"chapter"}${n===1?"":"s"}`); };
+const cateCap = b => { const n=nPub(b[0]); return stare(b)==="gata" ? (n===1?nrCap(b[0],1):tr(`toate cele ${nrCap(b[0],n)}`,`all ${nrCap(b[0],n)}`)) : tr(`${nrCap(b[0],n)} din ${b[3]}`,`${nrCap(b[0],n)} of ${b[3]}`); };
 const imgMare = id => `<img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'" alt="">`;
 const pozaCarte = k => { const a=capList(k); return a.length? vid(k,a[Math.min(a.length-1, Math.floor(a.length/3))])[0] : null; };
 const titluCap = (k,n) => n==="intreg" ? K().toata : scurt((vid(k,+n)||[])[1]||"");
@@ -192,8 +195,8 @@ function cautaRez(q){
   const rez=[], m=Q.match(/^(.*?)\s*(\d+)$/);
   if(m && m[1]) TOATE.forEach(b=>{ const nn=numeCarte(b); if(nn.some(x=>x===m[1]||x.startsWith(m[1]+" ")||(m[1].length>=3&&x.startsWith(m[1])))){ const v=vid(b[0],+m[2]);
      rez.push(v?{h:`#/carte/${b[0]}/${m[2]}`,img:v[0],t:scurt(v[1]),s:`${nume(b)} · ${etCap(b[0],m[2])}`,w:nn.includes(m[1])?0:1}
-              :{h:`#/carte/${b[0]}`,t:`${nume(b)} ${m[2]}`,s:(+m[2]<=b[3]?tr("Filmul acestui capitol nu e gata încă.","This chapter's film is not ready yet."):tr(`Cartea are ${b[3]} capitole.`,`The book has ${b[3]} chapters.`)),w:2}); } });
-  TOATE.forEach(b=>{ const nn=numeCarte(b); if(nn.some(x=>x.startsWith(Q)||(Q.length>=3&&x.includes(Q)))) rez.push({h:`#/carte/${b[0]}`,img:nPub(b[0])?pozaCarte(b[0]):null,t:nume(b),s:nPub(b[0])?tr(`${nPub(b[0])} filme`,`${nPub(b[0])} films`):tr("Filmele vor veni.","Films coming."),w:nn.includes(Q)?1:3}); });
+              :{h:`#/carte/${b[0]}`,t:`${nume(b)} ${m[2]}`,s:(+m[2]<=b[3]?tr("Filmul acestui capitol nu e gata încă.","This chapter's film is not ready yet."):tr(`Cartea are ${nrCap(b[0],b[3])}.`,`The book has ${nrCap(b[0],b[3])}.`)),w:2}); } });
+  TOATE.forEach(b=>{ const nn=numeCarte(b); if(nn.some(x=>x.startsWith(Q)||(Q.length>=3&&x.includes(Q)))) rez.push({h:`#/carte/${b[0]}`,img:nPub(b[0])?pozaCarte(b[0]):null,t:nume(b),s:nPub(b[0])?nrCap(b[0],nPub(b[0])):tr("Filmele vor veni.","Films coming."),w:nn.includes(Q)?1:3}); });
   if(Q.length>=3) CU_FILME().forEach(b=>capList(b[0]).forEach(n=>{ const v=vid(b[0],n); if(norm(v[1]).includes(Q)) rez.push({h:`#/carte/${b[0]}/${n}`,img:v[0],t:scurt(v[1]),s:`${nume(b)} · ${etCap(b[0],n)}`,w:4}); }));
   rez.sort((a,b)=>a.w-b.w);
   const vazut=new Set(); return rez.filter(r=>!vazut.has(r.h)&&vazut.add(r.h)).slice(0,30);
@@ -220,7 +223,7 @@ function cardCap(k,n,o={}){
 function cardCarte(b){
   const n=nPub(b[0]);
   return `<a class="card" href="#/carte/${b[0]}"><span class="poza"><img loading="lazy" src="${mini(pozaCarte(b[0]))}" alt=""></span>
-    <span class="txt"><b>${esc(nume(b))}</b><small>${stare(b)==="gata"?tr(`Toate cele ${n} de capitole`,`All ${n} chapters`):tr(`${n} din ${b[3]} capitole`,`${n} of ${b[3]} chapters`)}</small></span></a>`;
+    <span class="txt"><b>${esc(nume(b))}</b><small>${cateCap(b).replace(/^[a-z]/,c=>c.toUpperCase())}</small></span></a>`;
 }
 // pagina unei cărți; stil: "carduri" | "randuri" | "numere"
 function paginaCarte(k, stil, inainte){
@@ -229,11 +232,11 @@ function paginaCarte(k, stil, inainte){
   let h = (inainte||"") + fir([`#/carte/${k}`,nume(b)]) + `<h1>${esc(nume(b))}</h1>${d?`<p class="intro">${d[li()]}</p>`:""}`;
   if(!n) return h+`<div class="anunt">${LUCRU[k]?tr("Se lucrează acum la filmele acestei cărți. Vor apărea aici, unul câte unul.","The films of this book are being made. They will appear here, one by one."):tr("Filmele acestei cărți vor veni mai târziu. Până atunci, puteți privi cărțile care au deja filme.","The films of this book will come later.")}</div><a class="buton" href="#/">← ${tr("Înapoi la prima pagină","Back to home")}</a>`;
   h += `<div class="actiuni"><a class="buton aur mare" href="#/carte/${k}/${urm}">▶ ${u?tr(`Continuați cu ${etCap(k,urm).toLowerCase()}`,`Continue with ${etCap(k,urm).toLowerCase()}`):tr(`Începeți cu ${etCap(k,p).toLowerCase()}`,`Start with ${etCap(k,p).toLowerCase()}`)}</a>${intreg(k)?`<a class="buton mare" href="#/carte/${k}/intreg">🎬 ${tr("Toată cartea într-un singur film","The whole book in one film")}</a>`:""}</div>`;
-  h += `<p class="ajutor">${tr(`Această carte are ${b[3]} de capitole. ${n===b[3]?"Toate au film.":`Până acum, ${n} dintre ele au film; celelalte vin în curând.`} Mai jos, apăsați pe un capitol ca să-l priviți.${intreg(k)?" <br>🎬 Filmul întreg = toate capitolele cărții, unul după altul.":""}`,`This book has ${b[3]} chapters; ${n} have films. Tap a chapter to watch it.${intreg(k)?" The complete film has all the chapters, one after another.":""}`)}</p>`;
+  h += `<p class="ajutor">${tr(`Această carte are ${nrCap(k,b[3])}. ${n===b[3]?"Toate au film.":k==="psalmii"?`Până acum, ${n} dintre ei au film; ceilalți vin mai târziu.`:`Până acum, ${n} dintre ele au film; celelalte vin în curând.`} Mai jos, apăsați pe un ${k==="psalmii"?"psalm":"capitol"} ca să-l priviți.${intreg(k)?" <br>🎬 Filmul întreg = toate capitolele cărții, unul după altul.":""}`,`This book has ${nrCap(k,b[3])}; ${n} have films. Tap a ${k==="psalmii"?"psalm":"chapter"} to watch it.${intreg(k)?" The complete film has all the chapters, one after another.":""}`)}</p>`;
   let de=1, pana=b[3];
   if(k==="psalmii"){ const g=grupePs(); [de,pana]=g[grupaPs]; h+=`<div class="grupe">${g.map((x,i)=>`<button class="${i===grupaPs?"activ":""}" onclick="grupaPs=${i};arata()">${x[0]===x[1]?x[0]:x[0]+"–"+x[1]}</button>`).join("")}</div>`; }
   const lista=[]; for(let i=de;i<=pana;i++){ if(vid(k,i)) lista.push(i); else { let j=i; while(j<pana&&!vid(k,j+1)) j++; lista.push([i,j]); i=j; } }
-  const curand = ([a,z]) => tr(a===z?`${etCap(k,a)} – filmul vine în curând`:`${k==="psalmii"?"Psalmii":"Capitolele"} ${a}–${z} – filmele vin în curând`, a===z?`${etCap(k,a)} – coming soon`:`${k==="psalmii"?"Psalms":"Chapters"} ${a}–${z} – coming soon`);
+  const curand = ([a,z]) => k==="psalmii" ? tr(a===z?`${etCap(k,a)} – filmul vine mai târziu`:`Psalmii ${a}–${z} – filmele vin mai târziu`, a===z?`${etCap(k,a)} – coming later`:`Psalms ${a}–${z} – coming later`) : tr(a===z?`${etCap(k,a)} – filmul vine în curând`:`${k==="psalmii"?"Psalmii":"Capitolele"} ${a}–${z} – filmele vin în curând`, a===z?`${etCap(k,a)} – coming soon`:`${k==="psalmii"?"Psalms":"Chapters"} ${a}–${z} – coming soon`);
   if(stil==="numere"){
     h += `<div class="numere">${lista.map(x=> Array.isArray(x) ? Array.from({length:x[1]-x[0]+1},(_,j)=>`<span class="nr gol">${x[0]+j}</span>`).join("") :
       `<a class="nr ${MEM.eVazut(k,x)?"vz":""}" href="#/carte/${k}/${x}"><b>${x}</b><small>${esc(titluCap(k,x))}</small></a>`).join("")}</div><p class="ajutor">${tr("Pătratele șterse sunt capitolele care nu au încă film. Bifa ✓ arată ce ați văzut deja.","Faded squares have no film yet. ✓ marks what you have watched.")}</p>`;
@@ -260,7 +263,7 @@ function paginaCapitol(k,n,inainte){
     <div class="actiuni">${n!=="intreg"?`<a class="buton" href="${linkText(k,n)}" target="_blank">📖 ${tr("Citiți textul capitolului","Read the chapter text")}</a>`:""}<a class="buton" href="#/carte/${k}">☰ ${tr(`Toate capitolele din ${nume(b)}`,`All chapters of ${nume(b)}`)}</a></div>`;
 }
 function paginaDespre(inainte){ return (inainte||"") + fir(["",K().despre]) + `<div class="despre"><h1>${K().despre}</h1>${DESPRE[L]}</div>`; }
-const listaCarti = l => `<div class="carti-lista">${l.map(b=>{ const n=nPub(b[0]); return `<a class="cl ${n?"":"fara"}" href="#/carte/${b[0]}"><b>${esc(nume(b))}</b><span>${n? (stare(b)==="gata"?tr(`✓ toate cele ${n} filme`,`✓ all ${n} films`):tr(`${n} filme din ${b[3]}`,`${n} films of ${b[3]}`)) : LUCRU[b[0]]?tr("în curând","soon"):tr("mai târziu","later")}</span></a>`; }).join("")}</div>`;
+const listaCarti = l => `<div class="carti-lista">${l.map(b=>{ const n=nPub(b[0]); return `<a class="cl ${n?"":"fara"}" href="#/carte/${b[0]}"><b>${esc(nume(b))}</b><span>${n? (stare(b)==="gata"?"✓ ":"")+cateCap(b) : LUCRU[b[0]]?tr("în curând","soon"):tr("mai târziu","later")}</span></a>`; }).join("")}</div>`;
 
 
 /* ---- Capitolul următor pornește singur (19.12) ---- */
@@ -318,7 +321,7 @@ porneste({
    <h2>${tr("Cele mai noi capitole","Newest chapters")}</h2><p class="sub">${tr("Filmele apărute cel mai recent.","The most recent films.")}</p><div class="grila">${NOI_TOATE().slice(0,4).map(([a,b],i)=>cardCap(a,b,{nou:i<3})).join("")}</div>
    <h2>${tr("Cărțile cu filme","Books with films")}</h2><p class="sub">${tr("Apăsați pe o carte ca să vedeți filmele ei.","Tap a book to see its films.")}</p><div class="grila">${CU_FILME().map(cardCarte).join("")}</div>
    <h2>${K().intregi}</h2><p class="sub">${tr("Toată cartea într-un singur film, de la primul capitol la ultimul.","The whole book in one film, from the first chapter to the last.")}</p><div class="grila">${INTREGI.map(x=>cardCap(x,"intreg")).join("")}</div>
-   <h2>${tr("Toată Biblia","The whole Bible")}</h2><p class="sub">${tr("Toate cărțile, în ordine. Lângă fiecare scrie câte filme are.","All the books, in order, with how many films each has.")}</p>
+   <h2>${tr("Toată Biblia","The whole Bible")}</h2><p class="sub">${tr("Toate cărțile, în ordine. Lângă fiecare scrie câte capitole puteți vedea acum.","All the books, in order, with how many chapters you can watch now.")}</p>
    ${GRUPE().filter(([t,l])=>l.some(b=>nPub(b[0]))).map(([t,l])=>`<h3>${t}</h3>${listaCarti(l)}`).join("")}
    <h2>${tr("Urmează în curând","Coming soon")}</h2><p class="sub">${tr("La aceste cărți lucrăm acum. Filmele lor vin primele.","We are working on these now. Their films come first.")}</p>${listaCarti(TOATE.filter(b=>LUCRU[b[0]]&&!nPub(b[0])))}`;
  },
